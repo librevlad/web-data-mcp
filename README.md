@@ -54,6 +54,24 @@ claude mcp add web-data -e RAPIDAPI_KEY=your-key -- uvx --from git+https://githu
 }
 ```
 
+**Docker** (no Python needed):
+
+```json
+{
+  "mcpServers": {
+    "web-data": {
+      "command": "docker",
+      "args": ["run", "-i", "--rm", "-e", "RAPIDAPI_KEY", "ghcr.io/librevlad/web-data-mcp"],
+      "env": { "RAPIDAPI_KEY": "your-key" }
+    }
+  }
+}
+```
+
+The server is listed in the [MCP Registry](https://registry.modelcontextprotocol.io) as `io.github.librevlad/web-data-mcp`.
+
+<!-- mcp-name: io.github.librevlad/web-data-mcp -->
+
 ## Examples
 
 - "Read https://docs.python.org/3/tutorial/venv.html and summarize how to create a virtual environment."
