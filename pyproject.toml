@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "web-data-mcp"
+version = "0.1.0"
+description = "MCP server for web data: page or site to Markdown, link previews, RSS to JSON, App Store data and Google Trends"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [{ name = "librevlad" }]
+keywords = ["mcp", "model-context-protocol", "markdown", "web-scraping", "rss", "app-store", "google-trends", "llm"]
+dependencies = ["mcp>=2.3,<3", "httpx>=0.27"]
+
+[project.urls]
+Homepage = "https://tools.leerio.app"
+Source = "https://github.com/librevlad/web-data-mcp"
+
+[project.scripts]
+web-data-mcp = "web_data_mcp.server:main"
+
+[project.optional-dependencies]
+test = ["pytest>=8", "anyio>=4"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/web_data_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
